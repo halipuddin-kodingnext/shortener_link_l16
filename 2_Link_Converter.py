@@ -1,28 +1,36 @@
 import requests
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+API_KEY = os.getenv("SHORTIO_API_KEY")
+BASE_URL = "https://api.short.io/links/public"
 
 
 def shorten_link(link, name):
-    API_KEY = 'be92d6541f7b947f6c417662257894b8708b3'
-    BASE_URL = 'https://cutt.ly/api/api.php'
 
-    payload = {'key': API_KEY, 'short': link, 'name': name}
-    request = requests.get(BASE_URL, params=payload)
+    payload = {"originalURL": link, "domain": "halip26.s.gy", "path": name}
+
+    headers = {"Authorization": API_KEY}
+
+    request = requests.post(BASE_URL, json=payload, headers=headers)
+
     data = request.json()
 
-    print('')
-
     try:
-        title = data['url']['title']
-        short_link = data['url']['shortLink']
+        title = data["title"]
+        short_link = data["shortURL"]
 
-        print(f'Title : {title}')
-        print(f'link : {short_link}')
+        print("")
+        print(f"Title : {title}")
+        print(f"Link  : {short_link}")
 
-    except:
-        status = data['url']['status']
-        print(f'Error status {status}')
+    except (KeyError, TypeError):
+        print("Error:", data)
 
-link = input("Insert the link : ")
-name = input("Give the link name : ")
 
-shorten_link(link,name)
+link = input("Insert the link: ")
+name = input("Give the custom name: ")
+
+shorten_link(link, name)
