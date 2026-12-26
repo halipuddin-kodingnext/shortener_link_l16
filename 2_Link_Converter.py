@@ -19,26 +19,18 @@ def shorten_link(link, path, title, tags):
     }
 
     headers = {"Authorization": API_KEY}
-
     request = requests.post(BASE_URL, json=payload, headers=headers)
-
     data = request.json()
-
     print("")
 
     if data.get("success"):
-
         short_link = data["shortURL"]
-
         print(f'Title : {data.get("title", title)}')
         print(f"Link  : {short_link}")
-
         if data.get("duplicate"):
             print("Note  : Custom path already exists.")
-
     else:
         print("Error:", data)
-
 
 link = input("Insert the link : ")
 path = input("Custom path (leave empty for automatic): ")
