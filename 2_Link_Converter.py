@@ -32,7 +32,7 @@ def shorten_link(link, path, title, tags):
     else:
         print("Error:", data)
 
-link = input("Insert the link : ")
+link = input("\nInsert the link : ")
 path = input("Custom path (leave empty for automatic): ")
 title = input("Link title (optional): ")
 tags = input("Tags (separate with comma, optional): ")
